@@ -46,7 +46,8 @@ def register():
 
   if taken_password != taken_confirmed_password:
     #reject
-    return render_template("register.html")
+
+    return render_template("register.html", message = ["Please give matching passwords"])
   
   else:
     #create user
@@ -90,7 +91,7 @@ def login():
         
     else:
 
-      return render_template("login.html")
+      return render_template("login.html", message = ["Either password or username is incorrect"])
 
 
 @app.route('/logout')
